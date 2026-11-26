@@ -1,0 +1,189 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const capabilities = [
+  { n: "01", t: "Product Engineering", d: "Web, mobile and API products — from first prototype to a production line your team can run." },
+  { n: "02", t: "Platform & Cloud", d: "Resilient infrastructure on Kubernetes, serverless and edge. Observability included." },
+  { n: "03", t: "Design Systems", d: "Design tokens, component libraries and living documentation that scale across every surface." },
+  { n: "04", t: "AI Integration", d: "Search, copilots and agents evaluated against real data before they ever reach your users." },
+];
+const steps = [
+  ["Discover", "Two weeks inside your problem, ending in a scoped plan."],
+  ["Design", "Clickable prototypes on real content, not slideware."],
+  ["Forge", "Build sprints with a demo every Friday."],
+  ["Ship", "Rehearsed launches and on-call support after."],
+];
+const stats = [
+  ["200+", "Products shipped"],
+  ["40", "People, one studio"],
+  ["99.98%", "Fleet uptime"],
+  ["9", "Years in the north"],
+];
+---
+
+<BaseLayout
+  title="Jotunheim — Kjempen"
+  description="Jotunheim is a software factory in the Nordics. Ninety thousand particles of dust gather into our name — software assembled the same way."
+  bodyClass="bg-[#05070c] text-slate-200 antialiased"
+>
+  <div class="relative">
+    <header class="absolute inset-x-0 top-0 z-20">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="/" class="text-lg font-semibold tracking-tight text-white">Jotunheim<span class="text-sky-300">.</span></a>
+        <nav class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+          <a href="#capabilities" class="transition hover:text-white">Capabilities</a>
+          <a href="#process" class="transition hover:text-white">Process</a>
+          <a href="#contact" class="transition hover:text-white">Contact</a>
+        </nav>
+        <a href="#contact" class={buttonVariants({ size: "sm", class: "rounded-full bg-white text-slate-950 hover:bg-sky-200" })}>
+          Start a project
+        </a>
+      </div>
+    </header>
+
+    <section class="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
+      <canvas id="gpu-canvas" class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+      <div id="gpu-fallback" hidden class="absolute inset-0 flex items-center justify-center px-6">
+        <h1 class="text-center text-[clamp(2.6rem,9vw,7.5rem)] leading-none font-extrabold tracking-tight text-slate-100">
+          JOTUNHEIM
+        </h1>
+      </div>
+      <div class="relative z-10 pointer-events-none mt-40 flex flex-col items-center text-center">
+        <Badge variant="outline" class="pointer-events-auto h-auto rounded-full border-white/15 bg-white/5 px-4 py-1.5 text-xs tracking-[0.25em] text-sky-200 uppercase backdrop-blur">
+          Software factory · Nordics
+        </Badge>
+        <p class="mt-8 max-w-md text-lg leading-relaxed text-slate-400">
+          Ninety thousand particles just gathered into our name. Your product
+          gets the same treatment — many small parts, one solid thing.
+        </p>
+        <div class="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="#contact" class={buttonVariants({ size: "lg", class: "h-12 rounded-full bg-sky-400 px-8 text-base font-semibold text-slate-950 shadow-[0_0_40px_-8px_rgba(56,189,248,0.6)] hover:bg-sky-300" })}>
+            Start a project
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-full border-white/15 bg-white/5 px-8 text-base text-slate-200 backdrop-blur hover:border-white/30 hover:bg-white/10" })}>
+            See the work
+          </a>
+        </div>
+        <p class="mt-12 font-mono text-[11px] tracking-[0.3em] text-slate-500 uppercase">
+          move your cursor through the dust
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 pb-24">
+      <div class="glass grid grid-cols-2 gap-y-10 rounded-2xl px-8 py-10 md:grid-cols-4">
+        {stats.map(([v, l]) => (
+          <div class="text-center">
+            <div class="text-4xl font-semibold tracking-tight text-white md:text-5xl">{v}</div>
+            <div class="mt-2 text-xs tracking-[0.2em] text-slate-400 uppercase">{l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="capabilities" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">Four forges, one fire</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-sky-300/70">01</span>
+      </div>
+      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {capabilities.map((c) => (
+          <div class="glass rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:ring-1 hover:ring-sky-300/30">
+            <span class="font-mono text-xs text-sky-300/80">{c.n}</span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight text-white">{c.t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">{c.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="process" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">A calm assembly line</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-sky-300/70">02</span>
+      </div>
+      <div class="relative mt-16">
+        <div class="absolute top-6 right-0 left-0 hidden h-px bg-gradient-to-r from-transparent via-sky-400/40 to-transparent lg:block" aria-hidden="true"></div>
+        <div class="grid gap-10 lg:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <div class="relative text-center lg:text-left">
+              <div class="glass mx-auto flex size-12 items-center justify-center rounded-full text-sm font-semibold text-sky-200 lg:mx-0">
+                0{i + 1}
+              </div>
+              <h3 class="mt-5 text-xl font-semibold text-white">{t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400">{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-6 py-16">
+      <figure class="glass rounded-2xl px-10 py-12 text-center">
+        <blockquote class="text-2xl leading-relaxed font-medium tracking-tight text-slate-100 md:text-3xl">
+          "They shipped in five months what our previous vendor couldn't scope in
+          a year. It just works — quietly, every day."
+        </blockquote>
+        <figcaption class="mt-8 text-sm text-slate-400">
+          <span class="text-white">Ingrid Voss</span> — CTO, Nordvent
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-5xl px-6 pt-8 pb-28">
+      <div class="glass rounded-2xl px-8 py-20 text-center">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">
+          Let's build at the scale of giants.
+        </h2>
+        <p class="mx-auto mt-5 max-w-lg text-slate-400">
+          Tell us what you're building. We'll answer within two working days —
+          with a plan, not a pitch.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ size: "lg", class: "h-12 rounded-full bg-white px-8 text-base font-semibold text-slate-950 hover:bg-sky-200" })}>
+            hello@jotunheim.dev
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-full border-white/15 bg-transparent px-8 text-base text-slate-200 hover:border-white/30 hover:bg-white/5" })}>
+            Book a factory tour
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/8">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-10 text-sm text-slate-500 md:flex-row md:items-center">
+        <span class="font-semibold tracking-tight text-slate-300">Jotunheim<span class="text-sky-300">.</span></span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">Oslo · Norway · 59.91°N</span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">© 2026 Jotunheim AS</span>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById("gpu-canvas") as HTMLCanvasElement | null;
+  const fallback = document.getElementById("gpu-fallback");
+
+  if (!canvas || !fallback) {
+    // nothing to do
+  } else if (!("gpu" in navigator)) {
+    fallback.hidden = false;
+  } else {
+    import("@/scripts/kjempen/main")
+      .then((m) => m.start(canvas))
+      .catch(() => {
+        fallback.hidden = false;
+      });
+  }
+</script>

@@ -5,9 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { buttonVariants } from "@/components/ui/button";
 
+const base = import.meta.env.BASE_URL;
+
 const variations = [
   {
-    route: "/variations/monolith",
+    route: `${base}variations/monolith`,
     index: "01",
     name: "Monolith",
     desc: "Swiss brutalism on paper-white. Massive Anton headlines, hairline grids, numbered sections, a black marquee band and one electric-blue accent. Zero JavaScript.",
@@ -15,7 +17,7 @@ const variations = [
     colors: ["#f5f3ee", "#111111", "#1515ff"],
   },
   {
-    route: "/variations/forge",
+    route: `${base}variations/forge`,
     index: "02",
     name: "Forge",
     desc: "Dark ember atmosphere. A breathing furnace glow behind molten gradient headlines, sparks rising through the hero, uniform warm cards. CSS-only animation.",
@@ -23,7 +25,7 @@ const variations = [
     colors: ["#070403", "#f97316", "#dc2626"],
   },
   {
-    route: "/variations/frost",
+    route: `${base}variations/frost`,
     index: "03",
     name: "Frost",
     desc: "Nordic night. A slow two-band aurora drifting over a twinkling starfield, one glass system for metrics, cards and the CTA. CSS-only animation.",
@@ -31,7 +33,7 @@ const variations = [
     colors: ["#04070f", "#22d3ee", "#8b5cf6"],
   },
   {
-    route: "/variations/blueprint",
+    route: `${base}variations/blueprint`,
     index: "04",
     name: "Blueprint",
     desc: "Engineering schematic on graph paper. Geist Mono everywhere, corner-ticked frames, a spec sheet, station-to-station line, blinking LEDs and a conveyor marquee.",
@@ -39,12 +41,44 @@ const variations = [
     colors: ["#0b1526", "#4cc2ff", "#22c55e"],
   },
   {
-    route: "/variations/ascii",
+    route: `${base}variations/ascii`,
     index: "05",
     name: "ASCII",
     desc: "Green-phosphor terminal. A hand-drawn ANSI-shadow wordmark that glitches live, typed tagline, boot log and scanlines. Vanilla JS, one file.",
     tags: ["animated", "terminal", "vanilla-js"],
     colors: ["#000000", "#3dff7c", "#0f3d22"],
+  },
+  {
+    route: `${base}variations/bindruner`,
+    index: "06",
+    name: "Bindruner",
+    desc: "Ink on paper. Seeded bind-rune sigils cut live on Canvas 2D — every project gets its own mark, and the hero's seed lives in the URL.",
+    tags: ["interactive", "canvas", "generative"],
+    colors: ["#ede7da", "#16130e", "#8a2323"],
+  },
+  {
+    route: `${base}variations/kjempen`,
+    index: "07",
+    name: "Kjempen",
+    desc: "Ninety thousand GPU particles drift in as dust and bind into the wordmark. Wind breathes through the letters; your cursor scatters them. WebGPU + bloom.",
+    tags: ["webgpu", "particles", "bloom"],
+    colors: ["#05070c", "#7fa6d9", "#ffd9a0"],
+  },
+  {
+    route: `${base}variations/blakk`,
+    index: "08",
+    name: "Blåkk",
+    desc: "Black water and ice-blue ink. A real Navier–Stokes fluid sim — the name is stamped into the dye field, and dragging stirs currents that smear it.",
+    tags: ["webgpu", "fluid-sim", "interactive"],
+    colors: ["#02060e", "#9ecbff", "#1e3a8a"],
+  },
+  {
+    route: `${base}variations/hallen`,
+    index: "09",
+    name: "Hallen",
+    desc: "A raymarched brutalist factory hall. Scrolling walks you down 52 metres of bays and strip lights toward an exit door that glows at the CTA. WebGPU + SDF.",
+    tags: ["webgpu", "raymarch", "sdf"],
+    colors: ["#01030a", "#7dd3fc", "#f5c68a"],
   },
 ];
 ---
@@ -59,7 +93,7 @@ const variations = [
       <Badge variant="outline" class="h-6 border-neutral-700 px-3 text-neutral-400">
         Jotunheim · Software Factory
       </Badge>
-      <span class="font-mono text-xs text-neutral-500">5 concepts</span>
+      <span class="font-mono text-xs text-neutral-500">9 concepts</span>
     </div>
 
     <h1 class="mt-6 text-5xl font-bold tracking-tight text-white md:text-7xl">
@@ -67,9 +101,10 @@ const variations = [
       <span class="bg-gradient-to-r from-neutral-400 to-neutral-600 bg-clip-text text-transparent">concepts</span>
     </h1>
     <p class="mt-5 max-w-2xl text-lg text-neutral-400">
-      Five directions for the Jotunheim landing page. Four explore a distinct visual
-      language; the fifth renders the whole identity in animated ASCII art. Pick one —
-      or steal parts from all of them.
+      Nine directions for the Jotunheim landing page. Four are CSS-crafted art
+      direction; the ASCII concept renders the identity in a terminal; and four
+      are interactive GPU pieces — generative runes, particle dust, a fluid
+      simulation and a raymarched hall. Pick one — or steal parts from all of them.
     </p>
 
     <Separator class="my-12 bg-neutral-800" />
@@ -115,7 +150,7 @@ const variations = [
         <h2 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Build notes</h2>
         <ul class="mt-4 space-y-2.5 text-sm text-neutral-400">
           <li>· All pages are static Astro templates</li>
-          <li>· Animations are pure CSS — except ASCII (vanilla JS)</li>
+          <li>· CSS-only animation — except ASCII (vanilla JS) and the GPU pieces (WebGPU via vgpu, graceful fallback)</li>
           <li>· shadcn/radix-nova components: Card, Badge, Separator, buttonVariants</li>
           <li>· Fonts: Geist, Anton, Geist Mono — self-hosted</li>
         </ul>

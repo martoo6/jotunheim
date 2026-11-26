@@ -11,7 +11,7 @@ export default defineConfig({
   output: 'static',
   base: '/jotunheim/',
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), wgslVitePlugin()],
     resolve: {
       alias: {
         '@': path.resolve('./src'),

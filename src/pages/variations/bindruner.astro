@@ -1,0 +1,230 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const capabilities = [
+  { n: "01", t: "Product Engineering", d: "Web, mobile and API products — from first prototype to a production line your team can run." },
+  { n: "02", t: "Platform & Cloud", d: "Resilient infrastructure on Kubernetes, serverless and edge. Observability included." },
+  { n: "03", t: "Design Systems", d: "Design tokens, component libraries and living documentation that scale across every surface." },
+  { n: "04", t: "AI Integration", d: "Search, copilots and agents evaluated against real data before they ever reach your users." },
+];
+const steps = [
+  ["Discover", "Two weeks inside your problem, ending in a scoped plan."],
+  ["Design", "Clickable prototypes on real content, not slideware."],
+  ["Forge", "Build sprints with a demo every Friday."],
+  ["Ship", "Rehearsed launches and on-call support after."],
+];
+const stats = [
+  ["200+", "Products shipped"],
+  ["40", "People, one studio"],
+  ["99.98%", "Fleet uptime"],
+  ["9", "Years in the north"],
+];
+const cardSeeds = [7, 24, 91, 113, 247, 512];
+---
+
+<BaseLayout
+  title="Jotunheim — Bindruner"
+  description="Jotunheim is a software factory in the Nordics. Every engagement is cut with its own mark — a bind-rune generated from your project's seed."
+  bodyClass="bg-[#ede7da] text-[#16130e] antialiased"
+>
+  <div class="relative">
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <a href="/" class="text-lg font-semibold tracking-tight">Jotunheim<span class="text-[#8a2323]">.</span></a>
+      <nav class="hidden items-center gap-8 text-sm text-[#16130e]/60 md:flex">
+        <a href="#capabilities" class="transition hover:text-[#16130e]">Capabilities</a>
+        <a href="#process" class="transition hover:text-[#16130e]">Process</a>
+        <a href="#contact" class="transition hover:text-[#16130e]">Contact</a>
+      </nav>
+      <a href="#contact" class={buttonVariants({ size: "sm", class: "rounded-none bg-[#16130e] text-[#ede7da] hover:bg-[#8a2323]" })}>
+        Start a project
+      </a>
+    </header>
+
+    <section class="mx-auto grid max-w-6xl items-center gap-14 px-6 pt-16 pb-24 md:grid-cols-[1fr_auto] md:pt-24">
+      <div>
+        <Badge variant="outline" class="h-auto rounded-none border-[#16130e]/20 px-4 py-1.5 font-mono text-xs tracking-[0.25em] text-[#8a2323] uppercase">
+          Software factory · Nordics
+        </Badge>
+        <h1 class="mt-8 max-w-2xl text-[clamp(2.8rem,6.5vw,5.25rem)] leading-[1.02] font-semibold tracking-tight">
+          Every build carries<br />its own <span class="text-[#8a2323]">mark.</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-[#16130e]/70">
+          A bind-rune is cut from two or more staves, bound into one sigil.
+          We build software the same way — your team, our factory, one mark.
+          The rune on the right was generated from seed
+          <span class="font-mono text-[#8a2323]">24</span>. Click it to cut another.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#marks" class={buttonVariants({ size: "lg", class: "h-12 rounded-none bg-[#16130e] px-8 text-base font-semibold text-[#ede7da] hover:bg-[#8a2323]" })}>
+            See the marks
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-none border-[#16130e]/25 bg-transparent px-8 text-base hover:border-[#16130e] hover:bg-[#16130e]/5" })}>
+            How we work
+          </a>
+        </div>
+      </div>
+      <figure class="justify-self-center">
+        <div class="rune-frame relative flex h-[420px] w-[320px] cursor-pointer items-center justify-center transition-colors hover:bg-[#16130e]/[0.03]" id="hero-rune-frame">
+          <canvas id="hero-rune" class="h-full w-full" aria-label="Bind-rune sigil, seed 24"></canvas>
+          <figcaption class="absolute bottom-4 left-0 right-0 text-center font-mono text-xs tracking-[0.3em] text-[#16130e]/50 uppercase" id="hero-seed-label">
+            N° 24 · click to recut
+          </figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section class="border-y border-[#16130e]/10">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 py-14 md:grid-cols-4">
+        {stats.map(([v, l]) => (
+          <div class="text-center">
+            <div class="text-4xl font-semibold tracking-tight md:text-5xl">{v}</div>
+            <div class="mt-2 font-mono text-xs tracking-[0.2em] text-[#16130e]/50 uppercase">{l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="marks" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight md:text-5xl">Cut your mark</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-[#8a2323]/70">00</span>
+      </div>
+      <p class="mt-4 max-w-xl text-[#16130e]/70">
+        Six marks cut from six seeds. Click any of them — the seed decides the
+        staves, the branches, the bind. Yours is waiting.
+      </p>
+      <div class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        {cardSeeds.map((seed, i) => (
+          <div class="rune-frame relative aspect-[3/4] cursor-pointer transition-colors hover:bg-[#16130e]/[0.03]" data-rune-frame>
+            <canvas data-rune data-seed={seed} class="h-full w-full" aria-label={`Bind-rune sigil, seed ${seed}`} data-index={i}></canvas>
+            <span class="absolute bottom-3 left-0 right-0 text-center font-mono text-[10px] tracking-[0.25em] text-[#16130e]/45 uppercase" data-seed-label>
+              N° {seed}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="capabilities" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight md:text-5xl">Four forges, one fire</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-[#8a2323]/70">01</span>
+      </div>
+      <div class="mt-14 grid gap-px bg-[#16130e]/15 sm:grid-cols-2 lg:grid-cols-4">
+        {capabilities.map((c) => (
+          <div class="bg-[#ede7da] p-7 transition-colors hover:bg-[#16130e]/[0.03]">
+            <span class="font-mono text-xs text-[#8a2323]">{c.n}</span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight">{c.t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#16130e]/60">{c.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="process" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight md:text-5xl">A calm assembly line</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-[#8a2323]/70">02</span>
+      </div>
+      <div class="mt-16 border-t border-[#16130e]/15">
+        {steps.map(([t, d], i) => (
+          <div class="group grid grid-cols-[auto_1fr] items-baseline gap-x-8 border-b border-[#16130e]/15 py-8 transition-colors hover:bg-[#16130e]/[0.03] md:grid-cols-[6rem_16rem_1fr]">
+            <span class="font-mono text-sm text-[#8a2323]">0{i + 1}</span>
+            <h3 class="text-2xl font-semibold tracking-tight">{t}</h3>
+            <p class="col-span-2 mt-2 text-[#16130e]/60 md:col-span-1 md:mt-0">{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-6 py-16">
+      <blockquote class="text-2xl leading-relaxed font-medium tracking-tight md:text-3xl">
+        "They shipped in five months what our previous vendor couldn't scope in a
+        year. It just works — quietly, every day."
+      </blockquote>
+      <figcaption class="mt-8 text-sm text-[#16130e]/60">
+        <span class="text-[#16130e]">Ingrid Voss</span> — CTO, Nordvent
+      </figcaption>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-5xl px-6 pt-8 pb-28">
+      <div class="border border-[#16130e]/20 px-8 py-20 text-center">
+        <h2 class="text-4xl font-semibold tracking-tight md:text-5xl">
+          Let's bind your staves.
+        </h2>
+        <p class="mx-auto mt-5 max-w-lg text-[#16130e]/70">
+          Tell us what you're building. We'll answer within two working days —
+          with a plan, not a pitch.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ size: "lg", class: "h-12 rounded-none bg-[#16130e] px-8 text-base font-semibold text-[#ede7da] hover:bg-[#8a2323]" })}>
+            hello@jotunheim.dev
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-none border-[#16130e]/25 bg-transparent px-8 text-base hover:border-[#16130e] hover:bg-[#16130e]/5" })}>
+            Book a factory tour
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-[#16130e]/15">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-10 text-sm text-[#16130e]/50 md:flex-row md:items-center">
+        <span class="font-semibold tracking-tight text-[#16130e]">Jotunheim<span class="text-[#8a2323]">.</span></span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">Oslo · Norway · 59.91°N</span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">© 2026 Jotunheim AS</span>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .rune-frame {
+    border: 1px solid color-mix(in oklab, #16130e 25%, transparent);
+    background:
+      linear-gradient(color-mix(in oklab, #16130e 4%, transparent) 1px, transparent 1px) 0 0 / 100% 25%;
+  }
+</style>
+
+<script>
+  import { mountRune } from "@/scripts/bindruner/rune";
+
+  const params = new URLSearchParams(location.search);
+  const parsed = Number.parseInt(params.get("seed") ?? "", 10);
+  let heroSeed = Number.isFinite(parsed) && parsed > 0 ? parsed : 24;
+
+  const heroCanvas = document.getElementById("hero-rune") as HTMLCanvasElement | null;
+  const heroLabel = document.getElementById("hero-seed-label");
+  if (heroCanvas) {
+    mountRune(heroCanvas, heroSeed, {
+      onSeed(next) {
+        heroSeed = next;
+        const url = new URL(location.href);
+        url.searchParams.set("seed", String(next));
+        history.replaceState(null, "", url);
+        if (heroLabel) heroLabel.textContent = `N° ${next} · click to recut`;
+      },
+    });
+  }
+
+  document.querySelectorAll<HTMLCanvasElement>("[data-rune]").forEach((canvas) => {
+    const label = canvas.parentElement?.querySelector("[data-seed-label]");
+    const seed = Number.parseInt(canvas.dataset.seed ?? "1", 10);
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          obs.disconnect();
+          mountRune(canvas, seed, {
+            onSeed(next) {
+              if (label) label.textContent = `N° ${next}`;
+            },
+          });
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(canvas);
+  });
+</script>

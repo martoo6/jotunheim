@@ -1,0 +1,190 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const capabilities = [
+  { n: "01", t: "Product Engineering", d: "Web, mobile and API products — from first prototype to a production line your team can run." },
+  { n: "02", t: "Platform & Cloud", d: "Resilient infrastructure on Kubernetes, serverless and edge. Observability included." },
+  { n: "03", t: "Design Systems", d: "Design tokens, component libraries and living documentation that scale across every surface." },
+  { n: "04", t: "AI Integration", d: "Search, copilots and agents evaluated against real data before they ever reach your users." },
+];
+const steps = [
+  ["Discover", "Two weeks inside your problem, ending in a scoped plan."],
+  ["Design", "Clickable prototypes on real content, not slideware."],
+  ["Forge", "Build sprints with a demo every Friday."],
+  ["Ship", "Rehearsed launches and on-call support after."],
+];
+const stats = [
+  ["200+", "Products shipped"],
+  ["40", "People, one studio"],
+  ["99.98%", "Fleet uptime"],
+  ["9", "Years in the north"],
+];
+---
+
+<BaseLayout
+  title="Jotunheim — Hallen"
+  description="Jotunheim is a software factory in the Nordics. Scroll to walk the hall — every bay a discipline, every strip light a shipped build. The exit door is glowing."
+  bodyClass="bg-[#01030a] text-slate-200 antialiased"
+>
+  <canvas id="gpu-canvas" class="fixed inset-0 h-full w-full" aria-hidden="true"></canvas>
+  <div id="gpu-fallback" hidden class="fixed inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#1a2f52,#01030a_70%)]"></div>
+
+  <div class="relative">
+    <header class="absolute inset-x-0 top-0 z-20">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="/" class="text-lg font-semibold tracking-tight text-white">Jotunheim<span class="text-sky-300">.</span></a>
+        <nav class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+          <a href="#capabilities" class="transition hover:text-white">Capabilities</a>
+          <a href="#process" class="transition hover:text-white">Process</a>
+          <a href="#contact" class="transition hover:text-white">Contact</a>
+        </nav>
+        <a href="#contact" class={buttonVariants({ size: "sm", class: "rounded-full bg-white text-slate-950 hover:bg-sky-200" })}>
+          Start a project
+        </a>
+      </div>
+    </header>
+
+    <section class="flex min-h-[100vh] items-center justify-center px-6">
+      <div class="pointer-events-none max-w-3xl text-center">
+        <Badge variant="outline" class="pointer-events-auto h-auto rounded-full border-white/15 bg-slate-950/50 px-4 py-1.5 text-xs tracking-[0.25em] text-sky-200 uppercase backdrop-blur">
+          Software factory · Nordics
+        </Badge>
+        <h1 class="mt-10 text-[clamp(2.8rem,7vw,5.75rem)] leading-[1.04] font-semibold tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.8)]">
+          Welcome to the hall.
+        </h1>
+        <p class="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-slate-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          Every bay is a discipline. Every strip light, a shipped build. Walk to
+          the far end — the exit door is already glowing.
+        </p>
+      </div>
+      <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+        <span class="font-mono text-[11px] tracking-[0.35em] text-slate-400 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+          scroll to walk ↓
+        </span>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 pb-24">
+      <div class="glass grid grid-cols-2 gap-y-10 rounded-2xl px-8 py-10 md:grid-cols-4">
+        {stats.map(([v, l]) => (
+          <div class="text-center">
+            <div class="text-4xl font-semibold tracking-tight text-white md:text-5xl">{v}</div>
+            <div class="mt-2 text-xs tracking-[0.2em] text-slate-300 uppercase">{l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="capabilities" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">The bays</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-sky-300/80">01</span>
+      </div>
+      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {capabilities.map((c) => (
+          <div class="glass rounded-xl p-7 transition-all duration-300 hover:-translate-y-1 hover:ring-1 hover:ring-sky-300/40">
+            <span class="font-mono text-xs text-sky-300/90">{c.n}</span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight text-white">{c.t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">{c.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="process" class="mx-auto max-w-6xl px-6 py-24">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">The floor</h2>
+        <span class="font-mono text-xs tracking-[0.3em] text-sky-300/80">02</span>
+      </div>
+      <div class="mt-16 space-y-4">
+        {steps.map(([t, d], i) => (
+          <div class="glass flex items-start gap-6 rounded-xl p-6 md:items-center">
+            <span class="font-mono text-sm text-sky-300">{`0${i + 1}`}</span>
+            <h3 class="w-32 shrink-0 text-xl font-semibold text-white">{t}</h3>
+            <p class="text-sm leading-relaxed text-slate-300">{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-6 py-16">
+      <figure class="glass rounded-2xl px-10 py-12 text-center">
+        <blockquote class="text-2xl leading-relaxed font-medium tracking-tight text-white md:text-3xl">
+          "They shipped in five months what our previous vendor couldn't scope in
+          a year. It just works — quietly, every day."
+        </blockquote>
+        <figcaption class="mt-8 text-sm text-slate-300">
+          <span class="text-white">Ingrid Voss</span> — CTO, Nordvent
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-5xl px-6 pt-8 pb-28">
+      <div class="door-panel rounded-2xl px-8 py-20 text-center">
+        <h2 class="text-4xl font-semibold tracking-tight text-white md:text-5xl">
+          This is the exit door.
+        </h2>
+        <p class="mx-auto mt-5 max-w-lg text-sky-100/90">
+          You walked the whole hall. The way out is a working product — tell us
+          what you're building and we'll open it together.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ size: "lg", class: "h-12 rounded-full bg-sky-200 px-8 text-base font-semibold text-slate-950 shadow-[0_0_50px_-10px_rgba(125,211,252,0.8)] hover:bg-white" })}>
+            hello@jotunheim.dev
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-full border-white/20 bg-slate-950/40 px-8 text-base text-slate-100 backdrop-blur hover:border-white/40 hover:bg-white/10" })}>
+            Walk the hall again
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-slate-950/60 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-10 text-sm text-slate-400 md:flex-row md:items-center">
+        <span class="font-semibold tracking-tight text-slate-200">Jotunheim<span class="text-sky-300">.</span></span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">Oslo · Norway · 59.91°N</span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase">© 2026 Jotunheim AS</span>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .glass {
+    background: rgba(4, 10, 22, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+      0 20px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  .door-panel {
+    background:
+      radial-gradient(120% 160% at 50% 130%, rgba(125, 211, 252, 0.2), transparent 60%),
+      rgba(4, 10, 22, 0.66);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(160, 220, 255, 0.18),
+      0 0 90px -18px rgba(125, 211, 252, 0.35);
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById("gpu-canvas") as HTMLCanvasElement | null;
+  const fallback = document.getElementById("gpu-fallback");
+
+  if (!canvas || !fallback) {
+    // nothing to do
+  } else if (!("gpu" in navigator)) {
+    fallback.hidden = false;
+  } else {
+    import("@/scripts/hallen/main")
+      .then((m) => m.start(canvas))
+      .catch(() => {
+        fallback.hidden = false;
+      });
+  }
+</script>
