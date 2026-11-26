@@ -1,0 +1,125 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { buttonVariants } from "@/components/ui/button";
+
+const variations = [
+  {
+    route: "/variations/monolith",
+    index: "01",
+    name: "Monolith",
+    desc: "Swiss brutalism on paper-white. Massive Anton headlines, hairline grids, numbered sections, a black marquee band and one electric-blue accent. Zero JavaScript.",
+    tags: ["static", "brutalism", "zero-js"],
+    colors: ["#f5f3ee", "#111111", "#1515ff"],
+  },
+  {
+    route: "/variations/forge",
+    index: "02",
+    name: "Forge",
+    desc: "Dark ember atmosphere. A breathing furnace glow behind molten gradient headlines, sparks rising through the hero, uniform warm cards. CSS-only animation.",
+    tags: ["animated", "dark", "css-only"],
+    colors: ["#070403", "#f97316", "#dc2626"],
+  },
+  {
+    route: "/variations/frost",
+    index: "03",
+    name: "Frost",
+    desc: "Nordic night. A slow two-band aurora drifting over a twinkling starfield, one glass system for metrics, cards and the CTA. CSS-only animation.",
+    tags: ["animated", "aurora", "glass"],
+    colors: ["#04070f", "#22d3ee", "#8b5cf6"],
+  },
+  {
+    route: "/variations/blueprint",
+    index: "04",
+    name: "Blueprint",
+    desc: "Engineering schematic on graph paper. Geist Mono everywhere, corner-ticked frames, a spec sheet, station-to-station line, blinking LEDs and a conveyor marquee.",
+    tags: ["animated", "mono", "schematic"],
+    colors: ["#0b1526", "#4cc2ff", "#22c55e"],
+  },
+  {
+    route: "/variations/ascii",
+    index: "05",
+    name: "ASCII",
+    desc: "Green-phosphor terminal. A hand-drawn ANSI-shadow wordmark that glitches live, typed tagline, boot log and scanlines. Vanilla JS, one file.",
+    tags: ["animated", "terminal", "vanilla-js"],
+    colors: ["#000000", "#3dff7c", "#0f3d22"],
+  },
+];
+---
+
+<BaseLayout
+  title="Jotunheim — Landing concepts"
+  description="Five bold landing page directions for Jotunheim, the software factory."
+  bodyClass="bg-neutral-950 text-neutral-200 antialiased"
+>
+  <main class="mx-auto max-w-5xl px-6 py-20 md:py-28">
+    <div class="flex items-center gap-3">
+      <Badge variant="outline" class="h-6 border-neutral-700 px-3 text-neutral-400">
+        Jotunheim · Software Factory
+      </Badge>
+      <span class="font-mono text-xs text-neutral-500">5 concepts</span>
+    </div>
+
+    <h1 class="mt-6 text-5xl font-bold tracking-tight text-white md:text-7xl">
+      Landing page
+      <span class="bg-gradient-to-r from-neutral-400 to-neutral-600 bg-clip-text text-transparent">concepts</span>
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-neutral-400">
+      Five directions for the Jotunheim landing page. Four explore a distinct visual
+      language; the fifth renders the whole identity in animated ASCII art. Pick one —
+      or steal parts from all of them.
+    </p>
+
+    <Separator class="my-12 bg-neutral-800" />
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {variations.map((v) => (
+        <a href={v.route} class="group block rounded-xl focus-visible:outline-2 focus-visible:outline-neutral-500">
+          <Card class="h-full gap-4 border-0 bg-neutral-900/60 ring-neutral-800 transition-all duration-300 group-hover:-translate-y-1 group-hover:ring-neutral-600">
+            <CardHeader>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-neutral-500">{v.index}</span>
+                <div class="flex gap-1.5">
+                  {v.colors.map((c) => (
+                    <span class="size-3.5 rounded-full ring-1 ring-white/10" style={`background:${c}`} />
+                  ))}
+                </div>
+              </div>
+              <CardTitle class="text-2xl font-semibold text-white">{v.name}</CardTitle>
+              <CardDescription class="text-sm leading-relaxed text-neutral-400">
+                {v.desc}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div class="flex flex-wrap gap-1.5">
+                {v.tags.map((t) => (
+                  <Badge variant="secondary" class="bg-neutral-800/80 text-neutral-400">
+                    {t}
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+            <CardFooter class="justify-between bg-transparent border-neutral-800">
+              <span class="font-mono text-xs text-neutral-500">{v.route}</span>
+              <span class={buttonVariants({ variant: "outline", size: "sm", class: "border-neutral-700 bg-transparent text-neutral-300 group-hover:border-neutral-500 group-hover:text-white" })}>
+                View concept →
+              </span>
+            </CardFooter>
+          </Card>
+        </a>
+      ))}
+
+      <div class="rounded-xl border border-dashed border-neutral-800 p-6">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Build notes</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-neutral-400">
+          <li>· All pages are static Astro templates</li>
+          <li>· Animations are pure CSS — except ASCII (vanilla JS)</li>
+          <li>· shadcn/radix-nova components: Card, Badge, Separator, buttonVariants</li>
+          <li>· Fonts: Geist, Anton, Geist Mono — self-hosted</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

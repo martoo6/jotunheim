@@ -1,0 +1,227 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import "@fontsource-variable/geist-mono";
+
+const modules = [
+  { code: "MOD-01", t: "PRODUCT ENG", d: "Full-stack build cells: web, mobile, API. Output = production-ready increments, weekly." },
+  { code: "MOD-02", t: "PLATFORM", d: "Kubernetes, serverless, edge. IaC from day zero. SLOs negotiated, not hoped for." },
+  { code: "MOD-03", t: "DESIGN SYS", d: "Token pipeline + component library + docs site. One source of truth for every surface." },
+  { code: "MOD-04", t: "AI SYSTEMS", d: "Model integration with evals, guardrails and observability. No demo-ware ships here." },
+];
+const line = [
+  ["DISCOVER", "Scope mapped, risks priced."],
+  ["DESIGN", "Prototypes, real content."],
+  ["FORGE", "Sprints, demo every Friday."],
+  ["SHIP", "Rehearsed, then released."],
+  ["SCALE", "Load-tested, cost-tuned."],
+];
+const spec = [
+  ["DESIGNATION", "JOTUNHEIM / SOFTWARE FACTORY"],
+  ["ESTABLISHED", "2016 — OSLO, NO"],
+  ["CAPACITY", "40 ENGINEERS & DESIGNERS"],
+  ["OUTPUT", "200+ PRODUCTS SHIPPED"],
+  ["UPTIME", "99.98% FLEET SLA"],
+  ["TOLERANCE", "±0 MISSED DEADLINES, 2025"],
+];
+const conveyor = "PART-042 FORGED — QA: PASS — PART-043 QA: PASS — PART-044 FORGING — REV C APPROVED — ";
+---
+
+<BaseLayout
+  title="Jotunheim — We build software like machines"
+  description="Jotunheim. A software factory engineered like a schematic: measurable, repeatable, shipped."
+  bodyClass="bg-[#0c1729] text-[#d7e6ff] antialiased"
+>
+  <div class="grid-bg min-h-screen">
+    <header class="border-b border-[#4cc2ff]/20">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="/" class="text-sm tracking-[0.25em]">
+          <span class="font-bold text-white">JOTUNHEIM</span>
+          <span class="ml-3 text-[#4cc2ff]/70">/ SF-01</span>
+        </a>
+        <nav class="hidden items-center gap-7 text-xs tracking-[0.15em] md:flex">
+          {["CAPABILITIES", "LINE", "SPECS"].map((i, n) => (
+            <a href={["#capabilities", "#line", "#specs"][n]} class="text-[#8fb3d9] transition hover:text-[#4cc2ff]">[{i}]</a>
+          ))}
+        </nav>
+        <div class="flex items-center gap-2.5 text-xs tracking-[0.15em]">
+          <span class="led relative flex size-2 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
+          <span class="text-[#22c55e]">SYSTEMS NOMINAL</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-24">
+      <div class="frame relative border border-dashed border-[#4cc2ff]/30 p-8 md:p-14">
+        <h1 class="text-[clamp(2.6rem,7vw,6rem)] leading-[0.98] font-bold tracking-tight text-white uppercase">
+          We build software<br />like <span class="text-[#4cc2ff]">machines.</span>
+        </h1>
+        <p class="mt-8 max-w-2xl text-sm leading-loose text-[#8fb3d9] md:text-base">
+          JOTUNHEIM IS A SOFTWARE FACTORY. EVERY PRODUCT PASSES THROUGH THE SAME
+          ENGINEERED LINE — DISCOVERY, DESIGN, BUILD, SHIP — INSTRUMENTED AT
+          EVERY STATION. NO HEROICS. NO MYSTERY. JUST OUTPUT.
+        </p>
+        <div class="mt-12 flex flex-wrap gap-4">
+          <a href="#specs" class={buttonVariants({ class: "rounded-none bg-[#4cc2ff] px-8 py-3.5 text-xs font-bold tracking-[0.2em] text-[#0c1729] uppercase hover:bg-white" })}>
+            Start a project
+          </a>
+          <a href="#line" class={buttonVariants({ variant: "outline", class: "rounded-none border-[#4cc2ff]/40 bg-transparent px-8 py-3.5 text-xs font-bold tracking-[0.2em] uppercase text-[#d7e6ff] hover:border-[#4cc2ff] hover:bg-[#4cc2ff]/10" })}>
+            View assembly line ↓
+          </a>
+        </div>
+      </div>
+
+      <div id="specs" class="mt-16">
+        <div class="flex items-center gap-4 text-xs tracking-[0.2em] text-[#4cc2ff]/80">
+          <span>00 — SPEC SHEET</span>
+          <span class="h-px flex-1 bg-[#4cc2ff]/25"></span>
+          <span>REV C — 2026-11</span>
+        </div>
+        <div class="mt-8 border border-[#4cc2ff]/20">
+          {spec.map(([k, v], i) => (
+            <div class:list={["flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-6 py-3.5 text-xs tracking-[0.15em]", i > 0 ? "border-t border-[#4cc2ff]/15" : ""]}>
+              <span class="text-[#4cc2ff]/70">{k}</span>
+              <span class="text-[#d7e6ff]">{v}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="mx-auto max-w-6xl px-6 py-20">
+      <div class="flex items-center gap-4 text-xs tracking-[0.2em] text-[#4cc2ff]/80">
+        <span>01 — CAPABILITIES</span>
+        <span class="h-px flex-1 bg-[#4cc2ff]/25"></span>
+        <span>4 MODULES</span>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {modules.map((m) => (
+          <div class="module relative border border-[#4cc2ff]/25 p-8 transition-colors hover:border-[#4cc2ff]/70 hover:bg-[#4cc2ff]/[0.04]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-[0.25em] text-[#4cc2ff]">{m.code}</span>
+              <span class="led relative flex size-1.5 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-[0.08em] text-white">{m.t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#8fb3d9]">{m.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="line" class="mx-auto max-w-6xl px-6 py-20">
+      <div class="flex items-center gap-4 text-xs tracking-[0.2em] text-[#4cc2ff]/80">
+        <span>02 — ASSEMBLY LINE</span>
+        <span class="h-px flex-1 bg-[#4cc2ff]/25"></span>
+        <span>5 STATIONS</span>
+      </div>
+      <div class="mt-12 grid gap-8 lg:grid-cols-5 lg:gap-0">
+        {line.map(([t, d], i) => (
+          <div class="flex items-start gap-4 lg:block">
+            <div class="flex flex-1 items-center lg:mb-6 lg:flex-none">
+              <span class="size-2.5 shrink-0 rotate-45 border border-[#4cc2ff] bg-[#0c1729]"></span>
+              <span class:list={["hidden h-px flex-1 border-t border-dashed border-[#4cc2ff]/40 lg:block", i === line.length - 1 ? "lg:hidden" : ""]}></span>
+            </div>
+            <div>
+              <span class="text-[10px] tracking-[0.25em] text-[#4cc2ff]/70">ST-{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="mt-2 text-lg font-bold tracking-[0.1em] text-white">{t}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#8fb3d9]">{d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="overflow-hidden border-y border-[#4cc2ff]/20 bg-[#0e1c33] py-3">
+        <div class="conveyor-track">
+          <span class="text-xs tracking-[0.2em] whitespace-nowrap text-[#4cc2ff]/80">{conveyor.repeat(3)}</span>
+          <span class="text-xs tracking-[0.2em] whitespace-nowrap text-[#4cc2ff]/80">{conveyor.repeat(3)}</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-6xl px-6 pt-8 pb-24">
+      <div class="frame relative border border-dashed border-[#4cc2ff]/40 px-8 py-16 text-center md:py-20">
+        <p class="text-xs tracking-[0.25em] text-[#4cc2ff]/80">03 — REQUEST FOR PROPOSAL</p>
+        <h2 class="mx-auto mt-6 max-w-3xl text-4xl leading-tight font-bold tracking-tight text-white uppercase md:text-5xl">
+          Submit your specification
+        </h2>
+        <p class="mx-auto mt-6 max-w-lg text-sm leading-loose text-[#8fb3d9]">
+          Send us the problem. You get a scope, a fixed number and a ship date
+          within two working days.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ class: "rounded-none bg-[#4cc2ff] px-10 py-4 text-xs font-bold tracking-[0.2em] text-[#0c1729] uppercase hover:bg-white" })}>
+            [ START A PROJECT ]
+          </a>
+          <a href="#specs" class={buttonVariants({ variant: "outline", class: "rounded-none border-[#4cc2ff]/40 bg-transparent px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase text-[#d7e6ff] hover:border-[#4cc2ff] hover:bg-[#4cc2ff]/10" })}>
+            [ BOOK A FACTORY TOUR ]
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-[#4cc2ff]/20">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-8 text-xs tracking-[0.15em] text-[#8fb3d9]/70 md:flex-row md:items-center">
+        <span class="font-bold tracking-[0.25em] text-white">JOTUNHEIM / SF-01</span>
+        <span>DRAWN 2026-11 — SHEET 1/1 — DO NOT SCALE</span>
+        <span>© 2026 JOTUNHEIM AS</span>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(76, 194, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 194, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(rgba(76, 194, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 194, 255, 0.045) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+    font-family: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .frame::before,
+  .frame::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: #4cc2ff;
+    border-style: solid;
+  }
+  .frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .frame::after {
+    right: -1px;
+    bottom: -1px;
+    border-width: 0 2px 2px 0;
+  }
+  .led::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    0% { transform: scale(1); opacity: 0.8; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+  .conveyor-track {
+    display: inline-flex;
+    width: max-content;
+    animation: convey 26s linear infinite;
+  }
+  @keyframes convey {
+    to { transform: translateX(-50%); }
+  }
+</style>

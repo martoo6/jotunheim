@@ -1,0 +1,271 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Separator } from "@/components/ui/separator";
+
+// ANSI-shadow wordmark, 75 cols x 6 rows
+const BANNER = [
+  "     ██╗ ██████╗ ████████╗██╗   ██╗███╗   ██╗██╗  ██╗███████╗██╗███╗   ███╗",
+  "     ██║██╔═══██╗╚══██╔══╝██║   ██║████╗  ██║██║  ██║██╔════╝██║████╗ ████║",
+  "     ██║██║   ██║   ██║   ██║   ██║██╔██╗ ██║███████║█████╗  ██║██╔████╔██║",
+  "██   ██║██║   ██║   ██║   ██║   ██║██║╚██╗██║██╔══██║██╔══╝  ██║██║╚██╔╝██║",
+  "╚█████╔╝╚██████╔╝   ██║   ╚██████╔╝██║ ╚████║██║  ██║███████╗██║██║ ╚═╝ ██║",
+  " ╚════╝  ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝╚═╝╚═╝     ╚═╝",
+].join("\n");
+
+const capabilities = [
+  { code: "// 01", t: "PRODUCT ENGINEERING", d: "Web, mobile and API products taken from first commit to production line. Full-stack cells, no hand-offs." },
+  { code: "// 02", t: "PLATFORM & CLOUD", d: "Kubernetes, serverless and edge infrastructure. Instrumented, load-tested and boring in the best way." },
+  { code: "// 03", t: "DESIGN SYSTEMS", d: "Token pipelines and component libraries that keep every surface consistent at scale." },
+  { code: "// 04", t: "AI SYSTEMS", d: "Search, copilots and agents — evaluated on real data before they ever face your users." },
+];
+const bars = [
+  ["PRODUCTS SHIPPED", 24, "200+"],
+  ["ENGINEERS", 16, "40"],
+  ["FLEET UPTIME", 30, "99.98%"],
+  ["YEARS FORGING", 12, "9"],
+];
+const process = [
+  ["DISCOVER", "two weeks inside your problem"],
+  ["DESIGN", "clickable prototypes, real content"],
+  ["FORGE", "sprints with a demo every friday"],
+  ["SHIP", "rehearsed launches, zero drama"],
+  ["SCALE", "load tests, runbooks, calm on-call"],
+];
+---
+
+<BaseLayout
+  title="Jotunheim — ASCII terminal"
+  description="Jotunheim software factory — rendered in green phosphor."
+  bodyClass="bg-black text-[#3dff7c] antialiased"
+>
+  <div class="term mx-auto min-h-screen max-w-5xl px-4 py-6 md:px-8 md:py-10">
+    <!-- terminal chrome -->
+    <div class="flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2" aria-hidden="true">
+        <span class="size-2.5 rounded-full border border-[#3dff7c]/50"></span>
+        <span class="size-2.5 rounded-full border border-[#3dff7c]/50"></span>
+        <span class="size-2.5 rounded-full border border-[#3dff7c]/50"></span>
+      </div>
+      <span class="opacity-50">jotunheim@factory:~ — 80x24 — tty1</span>
+      <nav class="hidden gap-5 md:flex">
+        {["work", "process", "contact"].map((i) => (
+          <a href={`#${i}`} class="hover:bg-[#3dff7c] hover:text-black">[{i}]</a>
+        ))}
+      </nav>
+    </div>
+
+    <Separator class="my-6 bg-[#3dff7c]/25" />
+
+    <!-- hero -->
+    <section class="py-8">
+      <p class="text-xs opacity-60">$ ./forge --launch --mode=giant</p>
+      <div class="mt-6 overflow-x-auto">
+        <pre
+          id="ascii-banner"
+          class="banner glow"
+          aria-label="Jotunheim">{BANNER}</pre>
+      </div>
+      <p class="mt-8 text-base md:text-lg">
+        <span class="opacity-60">&gt;</span>
+        <span id="ascii-tagline"></span><span class="cursor" aria-hidden="true">█</span>
+      </p>
+      <div id="ascii-log" class="mt-5 min-h-24 text-xs leading-relaxed opacity-80"></div>
+    </section>
+
+    <Separator class="my-8 bg-[#3dff7c]/25" />
+
+    <!-- capabilities -->
+    <section id="work" class="py-8">
+      <h2 class="glow text-sm tracking-[0.3em]">## CAPABILITIES</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {capabilities.map((c) => (
+          <div class="border border-[#3dff7c]/35 p-6 transition hover:border-[#3dff7c] hover:bg-[#3dff7c]/[0.04]">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs opacity-50">{c.code}</span>
+              <span class="text-[10px] opacity-40">[ACTIVE]</span>
+            </div>
+            <h3 class="glow mt-3 text-base font-bold tracking-[0.15em]">{c.t}</h3>
+            <p class="mt-3 text-sm leading-relaxed opacity-70">{c.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <Separator class="my-8 bg-[#3dff7c]/25" />
+
+    <!-- stats as ascii bars -->
+    <section class="py-8">
+      <h2 class="glow text-sm tracking-[0.3em]">## THROUGHPUT</h2>
+      <div class="mt-8 space-y-4 text-xs md:text-sm">
+        {bars.map(([label, filled, value]) => (
+          <div class="flex items-center gap-3 whitespace-nowrap">
+            <span class="w-40 shrink-0 opacity-60">{label}</span>
+            <span class="glow">[{"█".repeat(filled as number)}{"░".repeat(30 - (filled as number))}]</span>
+            <span class="opacity-90">{value}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <Separator class="my-8 bg-[#3dff7c]/25" />
+
+    <!-- process -->
+    <section id="process" class="py-8">
+      <h2 class="glow text-sm tracking-[0.3em]">## ASSEMBLY LINE</h2>
+      <div class="mt-8 space-y-3 text-sm md:text-base">
+        {process.map(([t, d], i) => (
+          <p>
+            <span class="opacity-50">0{i + 1} =&gt;</span>
+            <span class="glow mx-3 font-bold tracking-[0.1em]">{t}</span>
+            <span class="opacity-60">— {d}</span>
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <Separator class="my-8 bg-[#3dff7c]/25" />
+
+    <!-- cta -->
+    <section id="contact" class="py-10 text-center">
+      <h2 class="glow text-lg tracking-[0.25em] md:text-2xl">## READY TO FORGE?</h2>
+      <p class="mt-4 text-sm opacity-60">response time &lt; 48h · scope + fixed price + ship date</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-5 text-base md:text-lg">
+        <a href="mailto:hello@jotunheim.dev" class="bracket glow">[ START A PROJECT ]</a>
+        <a href="#work" class="bracket opacity-70">[ BOOK A FACTORY TOUR ]</a>
+      </div>
+    </section>
+
+    <footer class="pt-10 pb-4 text-center text-xs opacity-40">
+      <p>════════════════════════════════</p>
+      <p class="mt-3">JOTUNHEIM AS · OSLO · 59.91°N · EST. 2016</p>
+      <p class="mt-1">© 2026 — ALL RIGHTS FORGED</p>
+    </footer>
+  </div>
+
+  <!-- CRT overlays -->
+  <div class="scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true"></div>
+  <div class="scanband pointer-events-none fixed inset-x-0 z-50" aria-hidden="true"></div>
+  <div class="vignette pointer-events-none fixed inset-0 z-40" aria-hidden="true"></div>
+</BaseLayout>
+
+<style>
+  .term {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .glow {
+    text-shadow:
+      0 0 6px rgba(61, 255, 124, 0.45),
+      0 0 24px rgba(61, 255, 124, 0.12);
+  }
+  .banner {
+    width: fit-content;
+    margin-inline: auto;
+    font-size: clamp(4.5px, 2vw, 22px);
+    line-height: 1.15;
+    white-space: pre;
+    user-select: none;
+  }
+  .cursor {
+    animation: blink 1.05s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .bracket {
+    border: 1px solid rgba(61, 255, 124, 0.35);
+    padding: 0.6rem 1rem;
+    transition: all 0.15s;
+  }
+  .bracket:hover {
+    background: #3dff7c;
+    color: black;
+    text-shadow: none;
+  }
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    opacity: 0.55;
+  }
+  .scanband {
+    top: -15%;
+    height: 12%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(61, 255, 124, 0.045),
+      transparent
+    );
+    animation: scan 7s linear infinite;
+  }
+  @keyframes scan {
+    to { transform: translateY(120vh); }
+  }
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
+  }
+</style>
+
+<script is:inline define:vars={{ banner: BANNER }}>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bannerEl = document.getElementById("ascii-banner");
+  const tagEl = document.getElementById("ascii-tagline");
+  const logEl = document.getElementById("ascii-log");
+
+  if (reduced) {
+    if (tagEl) tagEl.textContent = "forging software at giant scale — oslo, norway";
+    if (logEl) logEl.textContent = "[ ok ] forge online\n[ ok ] 200+ products shipped since 2016";
+  } else {
+    // live glitch on the wordmark
+    const NOISE = ["▒", "░", "·", ":", "%"];
+    setInterval(() => {
+      if (!bannerEl) return;
+      if (Math.random() < 0.12) {
+        bannerEl.textContent = banner; // clean flash
+        return;
+      }
+      let out = "";
+      for (const ch of banner) {
+        out +=
+          ch !== " " && Math.random() < 0.02
+            ? NOISE[(Math.random() * NOISE.length) | 0]
+            : ch;
+      }
+      bannerEl.textContent = out;
+    }, 150);
+
+    // typed tagline
+    const tag = "forging software at giant scale — oslo, norway";
+    let ti = 0;
+    setTimeout(function type() {
+      if (!tagEl) return;
+      tagEl.textContent = tag.slice(0, ++ti);
+      if (ti < tag.length) setTimeout(type, 26 + Math.random() * 40);
+    }, 800);
+
+    // boot log
+    const lines = [
+      "[ ok ] forge.furnace online — 1200°C",
+      "[ ok ] assembly line: 40 engineers connected",
+      "[ ok ] 200+ products shipped since 2016",
+      "[ ok ] next slot: Q1 2027 — awaiting your project_",
+    ];
+    let li = 0;
+    setTimeout(function next() {
+      if (!logEl || li >= lines.length) return;
+      const row = document.createElement("div");
+      logEl.appendChild(row);
+      const text = lines[li++];
+      let ci = 0;
+      (function t() {
+        row.textContent = text.slice(0, ++ci);
+        if (ci < text.length) setTimeout(t, 11);
+        else setTimeout(next, 190);
+      })();
+    }, 2800);
+  }
+</script>

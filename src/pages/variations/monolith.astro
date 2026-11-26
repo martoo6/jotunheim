@@ -1,0 +1,180 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import "@fontsource/anton";
+
+const marquee = "SOFTWARE FACTORY — EST. 2016 — OSLO, NORWAY — 200+ PRODUCTS SHIPPED — ";
+const services = [
+  { n: "01", t: "Product Engineering", d: "Web and mobile products, from whiteboard to production line. One team, no hand-offs." },
+  { n: "02", t: "Platform & Cloud", d: "Kubernetes, serverless and edge infrastructure engineered to stay up under real load." },
+  { n: "03", t: "Design Systems", d: "Token pipelines and component libraries that keep every surface consistent." },
+  { n: "04", t: "AI Systems", d: "Models evaluated, monitored and wired into production. No demo-ware." },
+];
+const steps = [
+  ["Discover", "Two weeks inside your problem. We leave with a scope and a number."],
+  ["Design", "Clickable prototypes on real content, not slideware."],
+  ["Forge", "Build sprints with a demo every Friday. Trunk-based, tested."],
+  ["Ship", "Launch day is a Tuesday like any other, because we rehearsed it."],
+  ["Scale", "Load tests, cost tuning, runbooks. We stay until it's boring."],
+];
+const stats = [
+  ["200+", "Products shipped"],
+  ["40", "Engineers"],
+  ["99.98%", "Fleet uptime"],
+  ["9", "Years forging"],
+];
+---
+
+<BaseLayout
+  title="Jotunheim — We forge software"
+  description="Jotunheim is a software factory in Oslo. We design, build and ship digital products at giant scale."
+  bodyClass="bg-[#f4f2ed] text-[#101010] antialiased"
+>
+  <header class="border-y-2 border-black">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 font-mono text-[10px] tracking-[0.25em] text-neutral-500 uppercase">
+      <span>59.91°N 10.75°E</span>
+      <span class="hidden md:inline">Software factory</span>
+      <span>EST. 2016 — OSLO</span>
+    </div>
+    <div class="mx-auto flex max-w-7xl items-center justify-between border-t border-black px-6 py-4">
+      <a href="/" class="display text-2xl tracking-tight uppercase">Jotunheim<span class="text-[#1a1aff]">.</span></a>
+      <nav class="hidden gap-8 font-mono text-xs tracking-[0.2em] uppercase md:flex">
+        {["Capabilities", "Process", "Contact"].map((i) => (
+          <a href={`#${i.toLowerCase()}`} class="transition-colors hover:text-[#1a1aff]">{i}</a>
+        ))}
+      </nav>
+      <a href="#contact" class={buttonVariants({ class: "rounded-none bg-black px-5 py-2.5 text-xs font-bold tracking-[0.15em] text-white uppercase hover:bg-[#1a1aff]" })}>
+        Start a project
+      </a>
+    </div>
+  </header>
+
+  <section class="mx-auto max-w-7xl px-6 py-24 md:py-36">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-9">
+        <p class="font-mono text-xs tracking-[0.35em] text-neutral-500 uppercase">We build software like it weighs something</p>
+        <h1 class="display mt-6 text-[clamp(4rem,12vw,11.5rem)] leading-[0.84] tracking-tight uppercase">
+          We forge<br />software<span class="text-[#1a1aff]">.</span>
+        </h1>
+      </div>
+      <div class="flex flex-col justify-end gap-6 font-mono text-xs leading-loose tracking-[0.15em] text-neutral-600 uppercase lg:col-span-3">
+        <p>Design, build and run — under one roof, on one production line.</p>
+        <div class="h-px bg-black"></div>
+        <p>Every product leaves the factory tested, documented and boring to operate.</p>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-wrap gap-4">
+      <a href="#contact" class={buttonVariants({ class: "rounded-none bg-[#1a1aff] px-8 py-4 text-sm font-bold tracking-[0.15em] text-white uppercase hover:bg-black" })}>
+        Start a project
+      </a>
+      <a href="#capabilities" class={buttonVariants({ variant: "outline", class: "rounded-none border-2 border-black bg-transparent px-8 py-4 text-sm font-bold tracking-[0.15em] uppercase hover:bg-black hover:text-white" })}>
+        See the factory floor
+      </a>
+    </div>
+  </section>
+
+  <div class="overflow-hidden border-y-2 border-black bg-black py-3.5 text-[#f4f2ed]">
+    <div class="marquee-track">
+      <span class="font-mono text-xs font-bold tracking-[0.25em] uppercase">{marquee.repeat(3)}</span>
+      <span class="font-mono text-xs font-bold tracking-[0.25em] uppercase">{marquee.repeat(3)}</span>
+    </div>
+  </div>
+
+  <section id="capabilities" class="mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <div class="flex items-baseline justify-between">
+      <h2 class="display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase">Capabilities</h2>
+      <span class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">01</span>
+    </div>
+    <div class="mt-14 grid gap-px border border-black bg-black sm:grid-cols-2">
+      {services.map((s) => (
+        <div class="bg-[#f4f2ed] p-10 transition-colors duration-200 hover:bg-[#1a1aff] hover:text-white">
+          <span class="font-mono text-xs tracking-[0.3em]">{s.n}</span>
+          <h3 class="display mt-6 text-3xl tracking-tight uppercase">{s.t}</h3>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-neutral-600 transition-colors hover:text-white/80">{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-black text-[#f4f2ed]">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-y-12 px-6 py-20 md:grid-cols-4">
+      {stats.map(([v, l]) => (
+        <div class="text-center">
+          <div class="display text-6xl tracking-tight md:text-7xl">{v}</div>
+          <div class="mt-3 font-mono text-[10px] tracking-[0.3em] text-neutral-400 uppercase">{l}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="process" class="mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <div class="flex items-baseline justify-between">
+      <h2 class="display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase">Process</h2>
+      <span class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">02</span>
+    </div>
+    <div class="mt-14 border-t-2 border-black">
+      {steps.map(([t, d], i) => (
+        <div class="group grid items-baseline gap-2 border-b border-black py-8 transition-colors hover:bg-[#1a1aff] hover:text-white md:grid-cols-12 md:gap-8 md:px-4">
+          <span class="font-mono text-xs tracking-[0.3em] md:col-span-1">0{i + 1}</span>
+          <h3 class="display text-4xl tracking-tight uppercase md:col-span-4 md:text-5xl">{t}</h3>
+          <p class="text-sm leading-relaxed text-neutral-600 transition-colors group-hover:text-white/80 md:col-span-7">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="border-t-2 border-black">
+    <div class="mx-auto max-w-7xl px-6 py-24 md:py-36">
+      <p class="font-mono text-xs tracking-[0.35em] text-neutral-500 uppercase">03 / Contact</p>
+      <h2 class="display mt-6 max-w-6xl text-[clamp(3rem,9vw,8rem)] leading-[0.86] tracking-tight uppercase">
+        Let's build your <span class="text-[#1a1aff]">factory</span>
+      </h2>
+      <div class="mt-14 flex flex-wrap gap-4">
+        <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ class: "rounded-none bg-black px-10 py-5 text-sm font-bold tracking-[0.15em] text-white uppercase hover:bg-[#1a1aff]" })}>
+          hello@jotunheim.dev
+        </a>
+        <a href="#capabilities" class={buttonVariants({ variant: "outline", class: "rounded-none border-2 border-black bg-transparent px-10 py-5 text-sm font-bold tracking-[0.15em] uppercase hover:bg-black hover:text-white" })}>
+          Book a factory tour
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black text-[#f4f2ed]">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 py-14 md:flex-row md:items-end">
+      <div>
+        <div class="display text-4xl tracking-tight uppercase">Jotunheim<span class="text-[#1a1aff]">.</span></div>
+        <p class="mt-3 font-mono text-[10px] tracking-[0.3em] text-neutral-500 uppercase">Software factory — Oslo, Norway</p>
+      </div>
+      <div class="flex gap-10 font-mono text-xs tracking-[0.2em] text-neutral-400 uppercase">
+        <div class="flex flex-col gap-2">
+          <span class="text-neutral-600">Factory</span>
+          <a href="#capabilities" class="hover:text-white">Capabilities</a>
+          <a href="#process" class="hover:text-white">Process</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-neutral-600">Legal</span>
+          <a href="#" class="hover:text-white">Privacy</a>
+          <a href="#" class="hover:text-white">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .display {
+    font-family: "Anton", "Arial Narrow", sans-serif;
+    font-weight: 400;
+  }
+  .marquee-track {
+    display: inline-flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

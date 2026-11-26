@@ -1,0 +1,205 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const capabilities = [
+  { n: "01", t: "Product Engineering", d: "Full-stack teams that take products from whiteboard to production — web, mobile, APIs." },
+  { n: "02", t: "Platform & Cloud", d: "Kubernetes, serverless and edge infrastructure built to survive real traffic and real audits." },
+  { n: "03", t: "Design Systems", d: "Token pipelines and component libraries that keep fifty screens feeling like one product." },
+  { n: "04", t: "AI Integration", d: "Models evaluated, benchmarked and wired into your stack — with observability to prove it." },
+];
+const steps = [
+  ["Discover", "Two weeks inside your problem. We leave with a map, a scope and a number."],
+  ["Design", "Prototypes you can click, not decks you can skim."],
+  ["Forge", "Build sprints with a demo every Friday. Trunk-based, tested, continuously shipped."],
+  ["Ship", "Launch day is a Tuesday like any other — because we rehearsed it five times."],
+  ["Scale", "Load tests, cost tuning, runbooks. We stay until it's boring."],
+];
+const stats = [
+  ["200+", "Products shipped"],
+  ["40", "Engineers & designers"],
+  ["99.98%", "Fleet uptime"],
+  ["9 yrs", "At the forge"],
+];
+const clients = ["NORDVENT", "SKALA", "POLARIS BANK", "TIND ENERGI", "FJELL MOBILITY", "BRIM ROBOTICS"];
+---
+
+<BaseLayout
+  title="Jotunheim — Software, forged by giants"
+  description="Jotunheim is a software factory. We design, build and run digital products that carry real weight."
+  bodyClass="bg-[#0a0604] text-orange-50 antialiased"
+>
+  <div class="relative overflow-x-clip">
+    <div class="furnace pointer-events-none absolute inset-x-0 top-0 h-[820px]" aria-hidden="true"></div>
+
+    <div class="relative">
+      <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="/" class="text-lg font-black tracking-tight">
+          JOTUNHEIM<span class="ml-2 align-middle font-mono text-[10px] font-normal tracking-[0.3em] text-orange-500/60">EST. 2016</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm text-orange-100/60 md:flex">
+          <a href="#capabilities" class="transition hover:text-orange-100">Capabilities</a>
+          <a href="#process" class="transition hover:text-orange-100">Process</a>
+          <a href="#contact" class="transition hover:text-orange-100">Contact</a>
+        </nav>
+        <a href="#contact" class={buttonVariants({ size: "sm", class: "rounded-full bg-orange-600 font-semibold text-white shadow-[0_0_24px_-6px_rgba(249,115,22,0.7)] hover:bg-orange-500" })}>
+          Start a project
+        </a>
+      </header>
+
+      <section class="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-32">
+        {[...Array(8).keys()].map(() => (
+          <span class="ember" aria-hidden="true"></span>
+        ))}
+        <Badge class="border-orange-500/30 bg-orange-500/10 text-orange-300">
+          <span class="relative flex size-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"></span>
+            <span class="relative inline-flex size-2 rounded-full bg-orange-400"></span>
+          </span>
+          Now forging — Q1 2027 slots open
+        </Badge>
+        <h1 class="mt-8 max-w-4xl text-[clamp(2.8rem,7.5vw,6rem)] leading-[0.96] font-black tracking-tight">
+          Software,
+          <span class="bg-gradient-to-b from-orange-200 to-orange-600 bg-clip-text text-transparent">
+            forged by giants.
+          </span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-orange-100/60">
+          Jotunheim is a software factory in Oslo. Forty engineers and designers
+          building products that carry real weight — designed, built and run
+          under one roof.
+        </p>
+        <div class="mt-12 flex flex-wrap gap-4">
+          <a href="#contact" class={buttonVariants({ size: "lg", class: "h-12 rounded-full bg-orange-600 px-8 text-base font-bold text-white shadow-[0_0_50px_-10px_rgba(249,115,22,0.8)] hover:bg-orange-500" })}>
+            Start a project
+          </a>
+          <a href="#capabilities" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-full border-orange-900/60 bg-transparent px-8 text-base text-orange-100 hover:border-orange-500/50 hover:bg-orange-500/10" })}>
+            See what we build
+          </a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-y border-white/8 py-6">
+          {clients.map((c) => (
+            <span class="font-mono text-xs tracking-[0.3em] text-orange-100/30">{c}</span>
+          ))}
+        </div>
+      </section>
+
+      <section id="capabilities" class="mx-auto max-w-6xl px-6 py-24">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-4xl font-black tracking-tight md:text-5xl">The hot end of the line</h2>
+          <span class="font-mono text-xs tracking-[0.3em] text-orange-500/60">01</span>
+        </div>
+        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {capabilities.map((c) => (
+            <div class="rounded-xl border border-white/8 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-orange-500/40">
+              <span class="font-mono text-xs text-orange-500/70">{c.n}</span>
+              <h3 class="mt-4 text-lg font-bold tracking-tight">{c.t}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-orange-100/50">{c.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 py-16">
+        <div class="grid grid-cols-2 gap-y-12 md:grid-cols-4">
+          {stats.map(([v, l], i) => (
+            <div class:list={["text-center", i > 0 ? "md:border-l md:border-white/8" : ""]}>
+              <div class="text-5xl font-black tracking-tight text-orange-500 md:text-6xl">{v}</div>
+              <div class="mt-3 font-mono text-xs tracking-[0.2em] text-orange-100/40 uppercase">{l}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="process" class="mx-auto max-w-6xl px-6 py-24">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-4xl font-black tracking-tight md:text-5xl">From ore to product</h2>
+          <span class="font-mono text-xs tracking-[0.3em] text-orange-500/60">02</span>
+        </div>
+        <div class="mt-14 border-l border-white/10 pl-10">
+          {steps.map(([t, d], i) => (
+            <div class="relative pb-12 last:pb-0">
+              <span class="absolute top-1.5 -left-[45px] size-[11px] rounded-full border-2 border-orange-500 bg-[#0a0604] shadow-[0_0_14px_rgba(249,115,22,0.6)]" aria-hidden="true"></span>
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs text-orange-500/70">0{i + 1}</span>
+                <h3 class="text-2xl font-bold tracking-tight">{t}</h3>
+              </div>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-orange-100/50">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" class="mx-auto max-w-6xl px-6 pt-8 pb-28">
+        <div class="rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] px-8 py-20 text-center">
+          <h2 class="text-4xl font-black tracking-tight md:text-5xl">
+            Put something heavy into production.
+          </h2>
+          <p class="mx-auto mt-5 max-w-lg text-orange-100/60">
+            Tell us what you're building. We'll tell you what it takes, what it
+            costs, and when it ships.
+          </p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a href="mailto:hello@jotunheim.dev" class={buttonVariants({ size: "lg", class: "h-12 rounded-full bg-orange-600 px-8 text-base font-bold text-white hover:bg-orange-500" })}>
+              hello@jotunheim.dev
+            </a>
+            <a href="#process" class={buttonVariants({ variant: "outline", size: "lg", class: "h-12 rounded-full border-orange-900/60 bg-transparent px-8 text-base text-orange-100 hover:border-orange-500/50 hover:bg-orange-500/10" })}>
+              Book a factory tour
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="border-t border-white/8">
+        <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-10 text-sm text-orange-100/40 md:flex-row md:items-center">
+          <span class="font-black tracking-tight text-orange-100/70">JOTUNHEIM</span>
+          <span class="font-mono text-xs tracking-[0.2em] uppercase">Oslo · Norway · 59.91°N</span>
+          <span class="font-mono text-xs tracking-[0.2em] uppercase">© 2026 Jotunheim AS</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .furnace {
+    background:
+      radial-gradient(56% 42% at 50% 0%, rgba(234, 88, 12, 0.22), transparent 70%),
+      radial-gradient(30% 26% at 18% 4%, rgba(217, 119, 6, 0.1), transparent 70%),
+      radial-gradient(30% 26% at 84% 6%, rgba(217, 119, 6, 0.1), transparent 70%);
+    animation: breathe 10s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+  .ember {
+    position: absolute;
+    bottom: 40px;
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: #fb923c;
+    box-shadow: 0 0 8px 1px rgba(251, 146, 60, 0.7);
+    opacity: 0;
+    animation: rise 10s linear infinite;
+  }
+  .ember:nth-of-type(1) { left: 8%;  animation-delay: 0s;   animation-duration: 9s; }
+  .ember:nth-of-type(2) { left: 22%; animation-delay: 3.4s; animation-duration: 12s; }
+  .ember:nth-of-type(3) { left: 36%; animation-delay: 6.8s; animation-duration: 10s; }
+  .ember:nth-of-type(4) { left: 48%; animation-delay: 1.9s; animation-duration: 13s; }
+  .ember:nth-of-type(5) { left: 60%; animation-delay: 8.1s; animation-duration: 9.5s; }
+  .ember:nth-of-type(6) { left: 72%; animation-delay: 4.7s; animation-duration: 11.5s; }
+  .ember:nth-of-type(7) { left: 85%; animation-delay: 2.6s; animation-duration: 12.5s; }
+  .ember:nth-of-type(8) { left: 95%; animation-delay: 7.3s; animation-duration: 10.5s; }
+  @keyframes rise {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 0.85; }
+    70% { opacity: 0.4; }
+    100% { transform: translateY(-480px); opacity: 0; }
+  }
+</style>
